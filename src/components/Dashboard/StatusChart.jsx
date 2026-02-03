@@ -24,9 +24,9 @@ const StatusChart = ({ stats }) => {
 
   if (data.length === 0) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Status Distribution</h3>
-        <div className="flex items-center justify-center h-64 text-gray-400">
+      <div className="bg-slate-900 rounded-lg border border-slate-800 p-6">
+        <h3 className="text-lg font-semibold text-white mb-4">Status Distribution</h3>
+        <div className="flex items-center justify-center h-64 text-slate-500">
           No data to display
         </div>
       </div>
@@ -34,8 +34,8 @@ const StatusChart = ({ stats }) => {
   }
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Status Distribution</h3>
+    <div className="bg-slate-900 rounded-lg border border-slate-800 p-6">
+      <h3 className="text-lg font-semibold text-white mb-4">Status Distribution</h3>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -55,8 +55,10 @@ const StatusChart = ({ stats }) => {
             <Tooltip
               formatter={(value, name) => [value, name]}
               contentStyle={{
+                backgroundColor: '#0f172a',
                 borderRadius: '8px',
-                border: '1px solid #E5E7EB',
+                border: '1px solid #1e293b',
+                color: '#e2e8f0',
               }}
             />
             <Legend

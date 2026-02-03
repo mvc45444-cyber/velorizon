@@ -18,13 +18,13 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
           onClick={onClose}
         />
         <div
-          className={`relative w-full ${sizeClasses[size]} transform rounded-lg bg-white shadow-xl transition-all`}
+          className={`relative w-full ${sizeClasses[size]} transform rounded-lg bg-slate-900 shadow-xl transition-all`}
         >
-          <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-            <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+          <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+            <h3 className="text-lg font-semibold text-white">{title}</h3>
             <button
               onClick={onClose}
-              className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-500"
+              className="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>

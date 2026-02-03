@@ -49,15 +49,15 @@ const StatsCards = ({ stats }) => {
       {cards.map((card) => (
         <div
           key={card.title}
-          className="bg-white rounded-lg border border-gray-200 p-5"
+          className="bg-slate-900 rounded-lg border border-slate-800 p-5"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">{card.title}</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{card.value}</p>
+              <p className="text-sm text-slate-400">{card.title}</p>
+              <p className="text-2xl font-bold text-white mt-1">{card.value}</p>
             </div>
-            <div className={`rounded-lg p-3 ${card.bgColor}`}>
-              <card.icon className={`h-6 w-6 ${card.iconColor}`} />
+            <div className={`rounded-lg p-3 ${card.bgColor.replace('50', '950/30')}`}>
+              <card.icon className={`h-6 w-6 ${card.iconColor.replace('800', '400').replace('600', '400')}`} />
             </div>
           </div>
         </div>

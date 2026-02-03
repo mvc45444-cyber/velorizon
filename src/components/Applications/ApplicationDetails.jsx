@@ -13,12 +13,12 @@ const ApplicationDetails = ({ application, websiteName, isOpen, onClose, onEdit 
           className="fixed inset-0 bg-black/50 transition-opacity"
           onClick={onClose}
         />
-        <div className="relative w-full max-w-2xl transform rounded-lg bg-white shadow-xl transition-all">
+        <div className="relative w-full max-w-2xl transform rounded-lg bg-slate-900 shadow-xl transition-all">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+          <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-lg font-semibold text-white">
                   {application.platformName}
                 </h3>
                 {application.platformUrl && (
@@ -26,17 +26,17 @@ const ApplicationDetails = ({ application, websiteName, isOpen, onClose, onEdit 
                     href={application.platformUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-indigo-800"
+                    className="text-slate-500 hover:text-cyan-400"
                   >
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 )}
               </div>
-              <p className="text-sm text-gray-500">Website: {websiteName}</p>
+              <p className="text-sm text-slate-400">Website: {websiteName}</p>
             </div>
             <button
               onClick={onClose}
-              className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-500"
+              className="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -48,7 +48,7 @@ const ApplicationDetails = ({ application, websiteName, isOpen, onClose, onEdit 
             <div className="flex items-center gap-4">
               <StatusBadge status={application.status} />
               {application.responseDate && (
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-slate-400">
                   Response received: {formatDate(application.responseDate)}
                 </span>
               )}
@@ -57,36 +57,36 @@ const ApplicationDetails = ({ application, websiteName, isOpen, onClose, onEdit 
             {/* Dates */}
             <div className="grid grid-cols-2 gap-4">
               <div className="flex items-center gap-2 text-sm">
-                <Calendar className="h-4 w-4 text-gray-400" />
-                <span className="text-gray-600">Applied:</span>
-                <span className="font-medium">{formatDate(application.dateApplied)}</span>
+                <Calendar className="h-4 w-4 text-slate-500" />
+                <span className="text-slate-400">Applied:</span>
+                <span className="font-medium text-slate-200">{formatDate(application.dateApplied)}</span>
               </div>
               {application.followUpDate && (
                 <div className="flex items-center gap-2 text-sm">
-                  <Bell className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-600">Follow-up:</span>
-                  <span className="font-medium">{formatDate(application.followUpDate)}</span>
+                  <Bell className="h-4 w-4 text-slate-500" />
+                  <span className="text-slate-400">Follow-up:</span>
+                  <span className="font-medium text-slate-200">{formatDate(application.followUpDate)}</span>
                 </div>
               )}
             </div>
 
             {/* Contact Info */}
             {(application.contactPerson || application.contactEmail) && (
-              <div className="border-t pt-4">
-                <h4 className="text-sm font-medium text-gray-900 mb-3">Contact Information</h4>
+              <div className="border-t border-slate-800 pt-4">
+                <h4 className="text-sm font-medium text-white mb-3">Contact Information</h4>
                 <div className="grid grid-cols-2 gap-4">
                   {application.contactPerson && (
-                    <div className="flex items-center gap-2 text-sm">
-                      <User className="h-4 w-4 text-gray-400" />
+                    <div className="flex items-center gap-2 text-sm text-slate-300">
+                      <User className="h-4 w-4 text-slate-500" />
                       <span>{application.contactPerson}</span>
                     </div>
                   )}
                   {application.contactEmail && (
-                    <div className="flex items-center gap-2 text-sm">
-                      <Mail className="h-4 w-4 text-gray-400" />
+                    <div className="flex items-center gap-2 text-sm text-slate-300">
+                      <Mail className="h-4 w-4 text-slate-500" />
                       <a
                         href={`mailto:${application.contactEmail}`}
-                        className="text-indigo-800 hover:underline"
+                        className="text-cyan-400 hover:underline"
                       >
                         {application.contactEmail}
                       </a>
@@ -98,25 +98,25 @@ const ApplicationDetails = ({ application, websiteName, isOpen, onClose, onEdit 
 
             {/* Commission Details */}
             {(application.commissionRate || application.paymentTerms || application.cookieDuration) && (
-              <div className="border-t pt-4">
-                <h4 className="text-sm font-medium text-gray-900 mb-3">Commission Details</h4>
+              <div className="border-t border-slate-800 pt-4">
+                <h4 className="text-sm font-medium text-white mb-3">Commission Details</h4>
                 <div className="grid grid-cols-3 gap-4">
                   {application.commissionRate && (
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <div className="text-xs text-gray-500 mb-1">Commission Rate</div>
-                      <div className="font-semibold text-gray-900">{application.commissionRate}</div>
+                    <div className="bg-slate-950 rounded-lg p-3 border border-slate-800">
+                      <div className="text-xs text-slate-500 mb-1">Commission Rate</div>
+                      <div className="font-semibold text-white">{application.commissionRate}</div>
                     </div>
                   )}
                   {application.paymentTerms && (
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <div className="text-xs text-gray-500 mb-1">Payment Terms</div>
-                      <div className="font-semibold text-gray-900">{application.paymentTerms}</div>
+                    <div className="bg-slate-950 rounded-lg p-3 border border-slate-800">
+                      <div className="text-xs text-slate-500 mb-1">Payment Terms</div>
+                      <div className="font-semibold text-white">{application.paymentTerms}</div>
                     </div>
                   )}
                   {application.cookieDuration && (
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <div className="text-xs text-gray-500 mb-1">Cookie Duration</div>
-                      <div className="font-semibold text-gray-900">{application.cookieDuration}</div>
+                    <div className="bg-slate-950 rounded-lg p-3 border border-slate-800">
+                      <div className="text-xs text-slate-500 mb-1">Cookie Duration</div>
+                      <div className="font-semibold text-white">{application.cookieDuration}</div>
                     </div>
                   )}
                 </div>
@@ -125,26 +125,26 @@ const ApplicationDetails = ({ application, websiteName, isOpen, onClose, onEdit 
 
             {/* Revenue Tracking */}
             {application.monthlyRevenue && application.monthlyRevenue.length > 0 && (
-              <div className="border-t pt-4">
-                <h4 className="text-sm font-medium text-gray-900 mb-3">Revenue Tracking</h4>
+              <div className="border-t border-slate-800 pt-4">
+                <h4 className="text-sm font-medium text-white mb-3">Revenue Tracking</h4>
                 <div className="flex items-center gap-2 text-sm">
-                  <DollarSign className="h-4 w-4 text-green-500" />
-                  <span>Revenue data available</span>
+                  <DollarSign className="h-4 w-4 text-emerald-400" />
+                  <span className="text-slate-300">Revenue data available</span>
                 </div>
               </div>
             )}
 
             {/* Notes */}
             {application.notes && (
-              <div className="border-t pt-4">
-                <h4 className="text-sm font-medium text-gray-900 mb-3">Notes</h4>
-                <p className="text-sm text-gray-600 whitespace-pre-wrap">{application.notes}</p>
+              <div className="border-t border-slate-800 pt-4">
+                <h4 className="text-sm font-medium text-white mb-3">Notes</h4>
+                <p className="text-sm text-slate-400 whitespace-pre-wrap">{application.notes}</p>
               </div>
             )}
           </div>
 
           {/* Footer */}
-          <div className="flex justify-end gap-3 border-t border-gray-200 px-6 py-4">
+          <div className="flex justify-end gap-3 border-t border-slate-800 px-6 py-4">
             <Button variant="outline" onClick={onClose}>
               Close
             </Button>

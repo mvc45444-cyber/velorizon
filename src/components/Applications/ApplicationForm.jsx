@@ -98,7 +98,7 @@ const ApplicationForm = ({ isOpen, onClose, onSubmit, application = null }) => {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Platform Details */}
         <div>
-          <h4 className="text-sm font-medium text-gray-900 mb-3">Platform Details</h4>
+          <h4 className="text-sm font-medium text-white mb-3">Platform Details</h4>
           <div className="grid grid-cols-2 gap-4">
             <Input
               label="Platform Name *"
@@ -118,7 +118,7 @@ const ApplicationForm = ({ isOpen, onClose, onSubmit, application = null }) => {
 
         {/* Status & Dates */}
         <div>
-          <h4 className="text-sm font-medium text-gray-900 mb-3">Status & Dates</h4>
+          <h4 className="text-sm font-medium text-white mb-3">Status & Dates</h4>
           <div className="grid grid-cols-3 gap-4">
             <Select
               label="Status"
@@ -143,7 +143,7 @@ const ApplicationForm = ({ isOpen, onClose, onSubmit, application = null }) => {
 
         {/* Contact Info */}
         <div>
-          <h4 className="text-sm font-medium text-gray-900 mb-3">Contact Information</h4>
+          <h4 className="text-sm font-medium text-white mb-3">Contact Information</h4>
           <div className="grid grid-cols-2 gap-4">
             <Input
               label="Contact Person"
@@ -163,7 +163,7 @@ const ApplicationForm = ({ isOpen, onClose, onSubmit, application = null }) => {
 
         {/* Commission Details */}
         <div>
-          <h4 className="text-sm font-medium text-gray-900 mb-3">Commission Details</h4>
+          <h4 className="text-sm font-medium text-white mb-3">Commission Details</h4>
           <div className="grid grid-cols-3 gap-4">
             <Input
               label="Commission Rate"
@@ -188,7 +188,7 @@ const ApplicationForm = ({ isOpen, onClose, onSubmit, application = null }) => {
 
         {/* Follow-up */}
         <div>
-          <h4 className="text-sm font-medium text-gray-900 mb-3">Follow-up</h4>
+          <h4 className="text-sm font-medium text-white mb-3">Follow-up</h4>
           <div className="grid grid-cols-2 gap-4 items-end">
             <Input
               label="Follow-up Date"
@@ -202,9 +202,9 @@ const ApplicationForm = ({ isOpen, onClose, onSubmit, application = null }) => {
                 id="followUpReminder"
                 checked={formData.followUpReminder}
                 onChange={(e) => handleChange('followUpReminder', e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-indigo-800 focus:ring-indigo-600"
+                className="h-4 w-4 rounded border-slate-700 bg-slate-900 text-cyan-600 focus:ring-cyan-500"
               />
-              <label htmlFor="followUpReminder" className="text-sm text-gray-700">
+              <label htmlFor="followUpReminder" className="text-sm text-slate-300">
                 Enable reminder
               </label>
             </div>
@@ -213,13 +213,13 @@ const ApplicationForm = ({ isOpen, onClose, onSubmit, application = null }) => {
 
         {/* Notes */}
         <div>
-          <h4 className="text-sm font-medium text-gray-900 mb-3">Notes</h4>
+          <h4 className="text-sm font-medium text-white mb-3">Notes</h4>
           <textarea
             placeholder="Add any notes about this application..."
             value={formData.notes}
             onChange={(e) => handleChange('notes', e.target.value)}
             rows={3}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
           />
         </div>
 

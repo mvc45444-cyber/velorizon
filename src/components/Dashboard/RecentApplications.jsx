@@ -9,12 +9,12 @@ const RecentApplications = ({ applications }) => {
     .slice(0, 5);
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-slate-900 rounded-lg border border-slate-800 p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">Recent Applications</h3>
+        <h3 className="text-lg font-semibold text-white">Recent Applications</h3>
         <Link
           to="/websites"
-          className="text-sm text-blue-800 hover:text-blue-900 flex items-center gap-1"
+          className="text-sm text-blue-400 hover:text-blue-300 flex items-center gap-1"
         >
           View all
           <ArrowRight className="h-4 w-4" />
@@ -22,7 +22,7 @@ const RecentApplications = ({ applications }) => {
       </div>
 
       {recentApps.length === 0 ? (
-        <div className="text-center py-8 text-gray-400">
+        <div className="text-center py-8 text-slate-500">
           No applications yet
         </div>
       ) : (
@@ -31,15 +31,15 @@ const RecentApplications = ({ applications }) => {
             <Link
               key={app.id}
               to={`/websites/${app.websiteId}`}
-              className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors"
+              className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-800 transition-colors"
             >
               <div>
-                <div className="font-medium text-gray-900">{app.platformName}</div>
-                <div className="text-sm text-gray-500">{app.websiteName}</div>
+                <div className="font-medium text-white">{app.platformName}</div>
+                <div className="text-sm text-slate-400">{app.websiteName}</div>
               </div>
               <div className="flex items-center gap-3">
                 <StatusBadge status={app.status} />
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-slate-500">
                   {formatRelativeDate(app.dateApplied)}
                 </span>
               </div>

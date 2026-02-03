@@ -47,8 +47,8 @@ const WebsiteList = () => {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Websites</h1>
-          <p className="text-gray-600 mt-1">
+          <h1 className="text-2xl font-bold text-white">Websites</h1>
+          <p className="text-slate-400 mt-1">
             Manage your websites and their affiliate applications
           </p>
         </div>
@@ -60,20 +60,20 @@ const WebsiteList = () => {
 
       <div className="mb-6">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             placeholder="Search websites..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full max-w-md rounded-lg border border-gray-300 pl-10 pr-4 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+            className="w-full max-w-md rounded-lg border border-slate-700 bg-slate-900 pl-10 pr-4 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 placeholder-slate-500"
           />
         </div>
       </div>
 
       {filteredWebsites.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-lg border border-gray-200">
-          <div className="text-gray-400 mb-2">
+        <div className="text-center py-12 bg-slate-900 rounded-lg border border-slate-800">
+          <div className="text-slate-400 mb-2">
             {searchTerm ? 'No websites found matching your search' : 'No websites added yet'}
           </div>
           {!searchTerm && (

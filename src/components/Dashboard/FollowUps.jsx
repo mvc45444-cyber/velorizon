@@ -19,8 +19,8 @@ const FollowUps = () => {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Follow-ups</h1>
-        <p className="text-gray-600 mt-1">
+        <h1 className="text-2xl font-bold text-white">Follow-ups</h1>
+        <p className="text-slate-400 mt-1">
           Track and manage your application follow-ups
         </p>
       </div>
@@ -28,7 +28,7 @@ const FollowUps = () => {
       {/* Overdue Section */}
       {overdueFollowUps.length > 0 && (
         <div className="mb-6">
-          <h2 className="text-lg font-semibold text-red-600 mb-3 flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-red-500 mb-3 flex items-center gap-2">
             <Bell className="h-5 w-5" />
             Overdue ({overdueFollowUps.length})
           </h2>
@@ -37,20 +37,20 @@ const FollowUps = () => {
               <Link
                 key={app.id}
                 to={`/websites/${app.websiteId}`}
-                className="flex items-center justify-between p-4 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors"
+                className="flex items-center justify-between p-4 bg-red-950/20 border border-red-900/30 rounded-lg hover:bg-red-950/30 transition-colors"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
-                    <Bell className="h-5 w-5 text-red-600" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-900/20">
+                    <Bell className="h-5 w-5 text-red-500" />
                   </div>
                   <div>
-                    <div className="font-medium text-gray-900">{app.platformName}</div>
-                    <div className="text-sm text-gray-500">{app.websiteName}</div>
+                    <div className="font-medium text-white">{app.platformName}</div>
+                    <div className="text-sm text-slate-400">{app.websiteName}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
                   <StatusBadge status={app.status} />
-                  <div className="text-sm text-red-600 font-medium">
+                  <div className="text-sm text-red-400 font-medium">
                     {formatDate(app.followUpDate)}
                   </div>
                 </div>
@@ -62,21 +62,21 @@ const FollowUps = () => {
 
       {/* Upcoming Section */}
       <div>
-        <h2 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-          <Calendar className="h-5 w-5 text-blue-800" />
+        <h2 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+          <Calendar className="h-5 w-5 text-blue-400" />
           Upcoming ({upcomingFollowUps.length})
         </h2>
 
         {upcomingFollowUps.length === 0 && overdueFollowUps.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-lg border border-gray-200">
-            <Bell className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-            <div className="text-gray-400 mb-2">No follow-ups scheduled</div>
-            <p className="text-sm text-gray-400">
+          <div className="text-center py-12 bg-slate-900 rounded-lg border border-slate-800">
+            <Bell className="h-12 w-12 text-slate-600 mx-auto mb-3" />
+            <div className="text-slate-400 mb-2">No follow-ups scheduled</div>
+            <p className="text-sm text-slate-500">
               Add follow-up dates to your applications to track them here
             </p>
           </div>
         ) : upcomingFollowUps.length === 0 ? (
-          <div className="text-center py-8 bg-white rounded-lg border border-gray-200 text-gray-400">
+          <div className="text-center py-8 bg-slate-900 rounded-lg border border-slate-800 text-slate-400">
             No upcoming follow-ups
           </div>
         ) : (
@@ -85,23 +85,23 @@ const FollowUps = () => {
               <Link
                 key={app.id}
                 to={`/websites/${app.websiteId}`}
-                className="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
+                className="flex items-center justify-between p-4 bg-slate-900 border border-slate-800 rounded-lg hover:shadow-lg transition-shadow"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
-                    <Calendar className="h-5 w-5 text-blue-800" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-950/30">
+                    <Calendar className="h-5 w-5 text-blue-400" />
                   </div>
                   <div>
-                    <div className="font-medium text-gray-900">{app.platformName}</div>
-                    <div className="text-sm text-gray-500">{app.websiteName}</div>
+                    <div className="font-medium text-white">{app.platformName}</div>
+                    <div className="text-sm text-slate-400">{app.websiteName}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
                   <StatusBadge status={app.status} />
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm text-slate-400">
                     {formatDate(app.followUpDate)}
                   </div>
-                  <ExternalLink className="h-4 w-4 text-gray-400" />
+                  <ExternalLink className="h-4 w-4 text-slate-500" />
                 </div>
               </Link>
             ))}

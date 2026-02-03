@@ -10,17 +10,17 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
   const isFollowUpOverdue = hasFollowUp && isOverdue(application.followUpDate);
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow">
+    <div className="bg-slate-900 rounded-lg border border-slate-800 p-4 hover:shadow-lg transition-shadow">
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="font-semibold text-gray-900">{application.platformName}</h3>
+            <h3 className="font-semibold text-white">{application.platformName}</h3>
             {application.platformUrl && (
               <a
                 href={application.platformUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-indigo-800"
+                className="text-slate-500 hover:text-cyan-400"
               >
                 <ExternalLink className="h-4 w-4" />
               </a>
@@ -28,7 +28,7 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
           </div>
           <div className="flex items-center gap-3 mt-2">
             <StatusBadge status={application.status} />
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-slate-500">
               Applied {formatDate(application.dateApplied)}
             </span>
           </div>
@@ -37,9 +37,9 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
         <div className="relative">
           <button
             onClick={() => setShowMenu(!showMenu)}
-            className="p-1 rounded-md hover:bg-gray-100"
+            className="p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white"
           >
-            <MoreVertical className="h-5 w-5 text-gray-400" />
+            <MoreVertical className="h-5 w-5" />
           </button>
 
           {showMenu && (
@@ -48,14 +48,14 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
                 className="fixed inset-0 z-10"
                 onClick={() => setShowMenu(false)}
               />
-              <div className="absolute right-0 z-20 mt-1 w-36 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5">
+              <div className="absolute right-0 z-20 mt-1 w-36 rounded-md bg-slate-900 shadow-xl ring-1 ring-white/10 border border-slate-800">
                 <div className="py-1">
                   <button
                     onClick={() => {
                       onView(application);
                       setShowMenu(false);
                     }}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white"
                   >
                     <Eye className="h-4 w-4" />
                     View Details
@@ -65,7 +65,7 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
                       onEdit(application);
                       setShowMenu(false);
                     }}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white"
                   >
                     <Pencil className="h-4 w-4" />
                     Edit
@@ -75,7 +75,7 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
                       onDelete(application);
                       setShowMenu(false);
                     }}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-slate-800"
                   >
                     <Trash2 className="h-4 w-4" />
                     Delete
@@ -90,13 +90,13 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
       {/* Quick Info */}
       <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
         {application.commissionRate && (
-          <div className="text-gray-600">
-            <span className="text-gray-400">Commission:</span> {application.commissionRate}
+          <div className="text-slate-400">
+            <span className="text-slate-500">Commission:</span> {application.commissionRate}
           </div>
         )}
         {application.cookieDuration && (
-          <div className="text-gray-600">
-            <span className="text-gray-400">Cookie:</span> {application.cookieDuration}
+          <div className="text-slate-400">
+            <span className="text-slate-500">Cookie:</span> {application.cookieDuration}
           </div>
         )}
       </div>
@@ -104,9 +104,8 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
       {/* Follow-up indicator */}
       {hasFollowUp && (
         <div
-          className={`mt-3 flex items-center gap-2 text-sm ${
-            isFollowUpOverdue ? 'text-red-600' : 'text-indigo-800'
-          }`}
+          className={`mt-3 flex items-center gap-2 text-sm ${isFollowUpOverdue ? 'text-red-500' : 'text-cyan-400'
+            }`}
         >
           <Bell className="h-4 w-4" />
           <span>
@@ -118,7 +117,7 @@ const ApplicationCard = ({ application, onView, onEdit, onDelete }) => {
 
       {/* Notes preview */}
       {application.notes && (
-        <div className="mt-3 text-sm text-gray-500 truncate">
+        <div className="mt-3 text-sm text-slate-500 truncate">
           {application.notes}
         </div>
       )}

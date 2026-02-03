@@ -14,24 +14,23 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="w-64 bg-gray-50 border-r border-gray-200 min-h-[calc(100vh-73px)]">
+    <aside className="w-64 bg-slate-900 border-r border-slate-800 min-h-[calc(100vh-73px)]">
       <nav className="p-4 space-y-1">
         {navItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isActive
-                  ? 'bg-blue-50 text-blue-800'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isActive
+                ? 'bg-slate-800 text-teal-400'
+                : 'text-slate-400 hover:bg-slate-800/50 hover:text-slate-200'
               }`
             }
           >
             <item.icon className="h-5 w-5" />
             <span className="flex-1">{item.label}</span>
             {item.badge && (
-              <span className="bg-red-500 text-white text-xs rounded-full px-2 py-0.5">
+              <span className="bg-rose-500 text-white text-xs rounded-full px-2 py-0.5">
                 {item.badge}
               </span>
             )}
